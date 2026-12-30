@@ -9,6 +9,7 @@ A lightweight, zero-database personal image & asset CDN built with **Flask** and
 - **Zero Database / Git-Powered** — Upload images directly to the `images/` folder on GitHub.
 - **Root-Level Clean URLs** — `images/logo.svg` is served directly at `https://your-cdn.vercel.app/logo.svg`.
 - **On-the-Fly Resizing & WebP Compression** — Append `?w=400` (or `?h=400&q=80`) to any `.jpg`/`.png`/`.webp` URL to automatically resize and convert it to WebP on the fly.
+- **Privacy-Safe Originals** — JPEG, PNG, WebP, and GIF originals are served with EXIF (including GPS), XMP, IPTC, comments, and similar metadata removed. Orientation and ICC color profiles are preserved, and JPEG stripping is lossless.
 - **Minimal Dark Dashboard (`/`)** — Instant `/` keyboard filter, file size badges, full-screen lightbox preview, and one-click URL copy.
 - **Hardened by Default** — Built-in hotlink/CORS domain whitelist, SVG script sandboxing (`Content-Security-Policy`), `nosniff`, and optional secret key protection for the `/` index page.
 
@@ -50,6 +51,8 @@ Upload `avatar.jpeg` into `images/` on GitHub, then use:
 ```html
 <img src="https://your-cdn.vercel.app/avatar.jpeg" alt="Avatar">
 ```
+
+Original image URLs strip privacy-sensitive metadata at serve time. Files already stored in `images/` are covered without a re-upload; browsers or CDNs may keep a previously cached original until `Cache-Control` expires. SVG and other non-raster assets are unchanged.
 
 ### 2. On-the-Fly Resized WebP
 Add `?w=` (width), `?h=` (height), and optional `&q=` (quality, `10`–`100`, default `82`):
